@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Prompting • Tokenization • Do’s & Don’ts — Infographic Poster</title>
+<style>
+  :root{
+    --blue:#0a2a43; --blue2:#123a5d; --green:#12a97e; --ink:#0b1117;
+    --paper:#ffffff; --line:#dbe7f3; --red:#ef4444; --sky:#2b6ff7;
+    --mint:#e8f7f2; --rose:#ffeaee; --ice:#eaf3ff;
+  }
+  html,body{margin:0;background:linear-gradient(180deg,#f3f7ff,#f7fffb);color:var(--ink);
+    font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Roboto,Arial;line-height:1.58}
+  .sheet{width:1100px;margin:28px auto;background:var(--paper);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 14px 44px rgba(10,42,67,.14);overflow:hidden}
+  .band{padding:32px 48px;border-bottom:1px solid var(--line)}
+  .hero{background:linear-gradient(135deg,#0a2a43 0%, #156b8a 55%, #12a97e 100%);color:#fff;border-bottom:none}
+  .hero h1{margin:4px 0 6px;font-size:40px;letter-spacing:.2px}
+  .toc a{color:#dffaf1;text-decoration:none;margin-right:18px;border-bottom:2px solid transparent}
+  .toc a:hover{border-color:#fff}
+  h2{margin:0 0 10px;color:var(--blue);font-size:30px}
+  h3{margin:16px 0 8px;color:var(--blue2)}
+  p{margin:6px 0}
+  .row{display:grid;grid-template-columns:1.05fr .95fr;gap:28px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .callout{padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#f8fbff}
+  .do{background:var(--ice);border-left:8px solid var(--sky)}
+  .dont{background:var(--rose);border-left:8px solid var(--red)}
+  .tips{background:var(--mint);border-left:8px solid var(--green)}
+  .diagram{background:linear-gradient(180deg,#ffffff,#f7fbff);border:2px solid #e3edf6;border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(16,50,81,.10)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
+  details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:#fbfdff}
+  details[open]{background:#f6fbff}
+  summary{cursor:pointer;font-weight:700;color:var(--blue2)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid #e5edf5;padding:10px;vertical-align:top}
+  th{background:#f1f6fb;color:#0a2a43}
+  .pagebreak{break-after:page;page-break-after:always}
+  @media print{
+    .sheet{width:auto;margin:0;border:none;box-shadow:none}
+    .pagebreak{break-after:page;page-break-after:always}
+    a[href]:after{content:""}
+  }
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;background:#e8f7f2;border:1px solid #bfe8d8;color:#0a2a43;font-size:12px}
+</style>
+</head>
+<body>
+
+<!-- SHEET 1: PROMPTING -->
+<section class="sheet" id="sheet1">
+  <div class="band hero">
+    <h1>Cheat Sheet 1 — Prompting Best Practices</h1>
+    <div class="toc"><a href="#sheet1">Prompting</a> • <a href="#sheet2">Tokenization</a> • <a href="#sheet3">Do’s & Don’ts</a></div>
+    <div class="badge">✨ Playful gradient diagrams • Corporate dark blue + green</div>
+  </div>
+
+  <div class="band">
+    <div class="row">
+      <div>
+        <h3>What is Prompting?</h3>
+        <p>Prompting shapes the model input so the AI understands the task, audience, and constraints. Clear prompts reduce ambiguity and produce business-ready outputs.</p>
+
+        <h3>Best Practices</h3>
+        <ul>
+          <li><strong>Be specific & contextual</strong> — state intent, constraints, success criteria.</li>
+          <li><strong>Define a role</strong> — support agent, HR partner, market analyst.</li>
+          <li><strong>Specify format</strong> — bullets, sections, tables, JSON.</li>
+          <li><strong>Tailor to audience</strong> — adjust tone and reading level.</li>
+          <li><strong>Use multi-step prompts</strong> — break complex tasks into phases.</li>
+        </ul>
+
+        <h3>Workflow (Numbered Cards Diagram)</h3>
+        <div class="diagram">
+          <!-- Prompting Workflow: numbered circles + pills + icons -->
+          <svg viewBox="0 0 900 520" width="100%" height="520" role="img" aria-label="Prompting workflow infographic">
+            <defs>
+              <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eaf2ff"/><stop offset="100%" stop-color="#dfeaff"/>
+              </linearGradient>
+              <linearGradient id="gGreen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#effcf7"/><stop offset="100%" stop-color="#e6f9f2"/>
+              </linearGradient>
+              <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#99b6e6" flood-opacity=".5"/>
+              </filter>
+            </defs>
+
+            <!-- 1: Context -->
+            <circle cx="86" cy="95" r="34" fill="#2b6ff7"/>
+            <text x="86" y="102" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">1</text>
+            <rect x="150" y="60" rx="24" ry="24" width="700" height="70" fill="url(#gBlue)" stroke="#8fb3f9" stroke-width="3" filter="url(#soft)"/>
+            <text x="500" y="95" text-anchor="middle" font-size="22" font-weight="800" fill="#0a2a43">Context</text>
+            <text x="500" y="118" text-anchor="middle" font-size="13" fill="#32506e">Goal, constraints, audience</text>
+
+            <!-- connector -->
+            <rect x="492" y="130" width="16" height="38" rx="4" ry="4" fill="#2b6ff7"/>
+
+            <!-- 2: Role -->
+            <circle cx="86" cy="215" r="34" fill="#2b6ff7"/>
+            <text x="86" y="222" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">2</text>
+            <rect x="150" y="180" rx="24" ry="24" width="700" height="70" fill="url(#gBlue)" stroke="#8fb3f9" stroke-width="3" filter="url(#soft)"/>
+            <text x="500" y="215" text-anchor="middle" font-size="22" font-weight="800" fill="#0a2a43">Role</text>
+            <text x="500" y="238" text-anchor="middle" font-size="13" fill="#32506e">Perspective & tone</text>
+
+            <rect x="492" y="250" width="16" height="38" rx="4" ry="4" fill="#2b6ff7"/>
+
+            <!-- 3: Format -->
+            <circle cx="86" cy="335" r="34" fill="#2b6ff7"/>
+            <text x="86" y="342" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">3</text>
+            <rect x="150" y="300" rx="24" ry="24" width="700" height="70" fill="url(#gBlue)" stroke="#8fb3f9" stroke-width="3" filter="url(#soft)"/>
+            <text x="500" y="335" text-anchor="middle" font-size="22" font-weight="800" fill="#0a2a43">Format</text>
+            <text x="500" y="358" text-anchor="middle" font-size="13" fill="#32506e">Bullets, sections, table</text>
+
+            <rect x="492" y="370" width="16" height="38" rx="4" ry="4" fill="#2b6ff7"/>
+
+            <!-- 4: Output -->
+            <circle cx="86" cy="455" r="34" fill="#12a97e"/>
+            <text x="86" y="462" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">4</text>
+            <rect x="150" y="420" rx="24" ry="24" width="700" height="70" fill="url(#gGreen)" stroke="#46c7a7" stroke-width="3" filter="url(#soft)"/>
+            <text x="500" y="455" text-anchor="middle" font-size="22" font-weight="800" fill="#0a2a43">AI Output</text>
+            <text x="500" y="478" text-anchor="middle" font-size="13" fill="#32506e">Actionable & on-brand</text>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <h3>Business Examples (with templates)</h3>
+        <details open>
+          <summary><strong>Customer Engagement</strong></summary>
+          <p><strong>Inputs:</strong> Product name, 3–5 features, tone, docs link.</p>
+          <p class="mono"><strong>Template:</strong> You are a customer support agent. Write a friendly reply to a customer asking about <code>{product}</code>. Include: top 3 features (benefit-first) and a CTA to learn more. Max 150 words.</p>
+        </details>
+        <details>
+          <summary><strong>Market Analysis</strong></summary>
+          <p class="mono">You are a market analyst. Summarize 3 AI trends for small businesses in <code>{region}</code> for <code>{timeframe}</code>. Output a bullet list: trend • impact • 1 example vendor.</p>
+        </details>
+        <details>
+          <summary><strong>Internal Communication</strong></summary>
+          <p class="mono">Draft a clear email announcing our shift to a hybrid work model starting <code>{date}</code>. Include office days, flexibility notes, tools, and who to contact. 150–200 words, supportive tone.</p>
+        </details>
+        <details>
+          <summary><strong>Problem-Solving (Retention)</strong></summary>
+          <p class="mono">Suggest 3 innovative ways to improve employee retention using generative AI. For each: idea name • how it works • success metric. ≤ 40 words each.</p>
+        </details>
+        <details>
+          <summary><strong>Project Planning (AI in Support)</strong></summary>
+          <p class="mono">Outline a high-level plan to implement a generative AI tool in customer support. Phases: discovery → pilot → rollout. Include top risks with mitigations and success KPIs.</p>
+        </details>
+
+        <h3>Quick Tips</h3>
+        <div class="grid2">
+          <div class="callout do"><strong>✅ Do’s</strong><br>Be specific • Define a role • Ask for structure/length • Break into steps</div>
+          <div class="callout dont"><strong>❌ Don’ts</strong><br>Be vague • Ignore audience/tone • Add irrelevant detail • Skip constraints</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pagebreak"></div>
+
+<!-- SHEET 2: TOKENIZATION -->
+<section class="sheet" id="sheet2">
+  <div class="band hero">
+    <h1>Cheat Sheet 2 — Tokenization Overview</h1>
+    <div class="toc"><a href="#sheet1">Prompting</a> • <a href="#sheet2">Tokenization</a> • <a href="#sheet3">Do’s & Don’ts</a></div>
+    <div class="badge">🧩 Token flow, budgeting, and examples</div>
+  </div>
+
+  <div class="band">
+    <div class="row">
+      <div>
+        <h3>What is Tokenization?</h3>
+        <p>Tokenization splits text into smaller units called <em>tokens</em> (whole words, sub-words, or characters) that a model can process. Models operate on tokens, not raw text.</p>
+
+        <h3>Why it matters</h3>
+        <ul>
+          <li><strong>Cost & speed</strong> — fewer tokens = cheaper & faster.</li>
+          <li><strong>Completeness</strong> — stay within limits to avoid cut-offs.</li>
+          <li><strong>Clarity</strong> — concise prompts are easier to follow.</li>
+        </ul>
+
+        <h3>Token Flow (Pill Stack Diagram)</h3>
+        <div class="diagram">
+          <!-- Stacked tokens with playful gradient accents -->
+          <svg viewBox="0 0 900 480" width="100%" height="480" role="img" aria-label="Tokenization flow infographic">
+            <defs>
+              <linearGradient id="pillGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#effcf7"/><stop offset="100%" stop-color="#dff7ef"/>
+              </linearGradient>
+              <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#7ddfc3" flood-opacity=".45"/>
+              </filter>
+            </defs>
+            <text x="450" y="42" text-anchor="middle" font-size="18" fill="#0a2a43" font-weight="700">“AI is transforming industries.”</text>
+            <g><rect x="120" y="70" rx="28" ry="28" width="660" height="64" fill="url(#pillGrad)" stroke="#46c7a7" stroke-width="3" filter="url(#shadow)"/><text x="450" y="110" text-anchor="middle" font-size="22" font-weight="800">AI</text></g>
+            <g><rect x="120" y="150" rx="28" ry="28" width="660" height="64" fill="url(#pillGrad)" stroke="#46c7a7" stroke-width="3" filter="url(#shadow)"/><text x="450" y="190" text-anchor="middle" font-size="22" font-weight="800">is</text></g>
+            <g><rect x="120" y="230" rx="28" ry="28" width="660" height="64" fill="url(#pillGrad)" stroke="#46c7a7" stroke-width="3" filter="url(#shadow)"/><text x="450" y="270" text-anchor="middle" font-size="22" font-weight="800">transform</text></g>
+            <g><rect x="120" y="310" rx="28" ry="28" width="660" height="64" fill="url(#pillGrad)" stroke="#46c7a7" stroke-width="3" filter="url(#shadow)"/><text x="450" y="350" text-anchor="middle" font-size="22" font-weight="800">ing</text></g>
+            <g><rect x="120" y="390" rx="28" ry="28" width="660" height="64" fill="url(#pillGrad)" stroke="#46c7a7" stroke-width="3" filter="url(#shadow)"/><text x="450" y="430" text-anchor="middle" font-size="22" font-weight="800">industries</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <h3>Written Instructions: estimating & budgeting</h3>
+        <ul>
+          <li>Rule of thumb: ~<strong>4 tokens/word</strong> (English).</li>
+          <li>Budget for both input and output; keep input ≲ 60% of the total limit.</li>
+          <li>Trim boilerplate; keep only context that changes the answer.</li>
+          <li>For long tasks, chain steps (summarize → analyze → format).</li>
+        </ul>
+        <p class="mono"><strong>Template:</strong> In <code>{N}</code> bullets of ≤ 20 words each, explain <code>{topic}</code> for <code>{audience}</code>. Keep total output under <code>{max_tokens}</code> tokens.</p>
+
+        <h3>Quick Reference</h3>
+        <div class="grid2">
+          <div class="callout do"><strong>✅ Do’s:</strong> Be concise • Structure prompts • Monitor token length</div>
+          <div class="callout dont"><strong>❌ Don’ts:</strong> Overload prompts • Ignore token limits</div>
+        </div>
+        <div class="callout tips" style="margin-top:10px"><strong>Token Tips:</strong> Roughly ~4 tokens/word. Plan headroom for outputs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="pagebreak"></div>
+
+<!-- SHEET 3: DOs & DON'Ts -->
+<section class="sheet" id="sheet3">
+  <div class="band hero">
+    <h1>Cheat Sheet 3 — Do’s & Don’ts (Expanded)</h1>
+    <div class="toc"><a href="#sheet1">Prompting</a> • <a href="#sheet2">Tokenization</a> • <a href="#sheet3">Do’s & Don’ts</a></div>
+    <div class="badge">🎯 Clear comparisons + ready-to-copy prompts</div>
+  </div>
+
+  <div class="band">
+    <div class="row">
+      <div>
+        <h3>Do’s — rules with reasoning & examples</h3>
+        <div class="callout do"><p><strong>Be specific.</strong> Exact context and desired outcome reduce ambiguity. <em>Eg.</em> include delay length, empathy tone, coupon policy.</p></div>
+        <div class="callout do"><p><strong>Define a role.</strong> Sets voice and depth (analyst vs. agent). “You are a market analyst...”</p></div>
+        <div class="callout do"><p><strong>Ask for format & length.</strong> “Return 3 bullets of ≤ 20 words each.”</p></div>
+        <div class="callout do"><p><strong>Break down steps.</strong> Improves accuracy on complex requests: summarize → risks → mitigations → next actions.</p></div>
+
+        <h3>Good vs. Vague (Side-by-Side Diagram)</h3>
+        <div class="diagram">
+          <!-- Comparison cards with icons and gradient accents -->
+          <svg viewBox="0 0 900 220" width="100%" height="220" role="img" aria-label="Good vs Vague prompt infographic">
+            <defs>
+              <linearGradient id="goodGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#effcf7"/><stop offset="100%" stop-color="#dff7ef"/>
+              </linearGradient>
+              <linearGradient id="badGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffeef1"/><stop offset="100%" stop-color="#ffe2e8"/>
+              </linearGradient>
+              <filter id="csoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#9fbfe6" flood-opacity=".5"/>
+              </filter>
+            </defs>
+            <g>
+              <rect x="40" y="30" rx="18" ry="18" width="380" height="160" fill="url(#goodGrad)" stroke="#40c6a4" stroke-width="3" filter="url(#csoft)"/>
+              <text x="230" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#0a2a43">✅ Good Prompt</text>
+              <text x="230" y="92" text-anchor="middle" font-size="13">“You are a support agent. Draft a 120-word refund reply</text>
+              <text x="230" y="112" text-anchor="middle" font-size="13">for a 5-day delay; empathize, provide tracking link, add 10% coupon.”</text>
+            </g>
+            <g>
+              <rect x="480" y="30" rx="18" ry="18" width="380" height="160" fill="url(#badGrad)" stroke="#f29aa3" stroke-width="3" filter="url(#csoft)"/>
+              <text x="670" y="60" text-anchor="middle" font-size="18" font-weight="800" fill="#0a2a43">❌ Vague Prompt</text>
+              <text x="670" y="110" text-anchor="middle" font-size="13">“Write about refunds.”</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <div>
+        <h3>Don’ts — pitfalls with fixes</h3>
+        <div class="callout dont"><p><strong>Don’t be vague.</strong> <em>Fix:</em> Add scenario, audience, and goal.</p></div>
+        <div class="callout dont"><p><strong>Don’t ignore audience.</strong> <em>Fix:</em> Specify who will read it and the tone.</p></div>
+        <div class="callout dont"><p><strong>Don’t overload with history.</strong> <em>Fix:</em> Keep only details that change the answer.</p></div>
+        <div class="callout dont"><p><strong>Don’t skip constraints.</strong> <em>Fix:</em> Set word limits and structure.</p></div>
+
+        <h3>Before/After Examples (copy these)</h3>
+        <table>
+          <thead><tr><th>Scenario</th><th>Vague prompt (don’t)</th><th>Improved prompt (do)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Refund email</strong></td><td>“Write about refunds.”</td><td>You are a support agent. Write a 120-word refund reply for a 5-day delivery delay. Be empathetic, include a tracking link and a 10% coupon. End with a friendly CTA.</td></tr>
+            <tr><td><strong>Market trends</strong></td><td>“What’s new in AI?”</td><td>You are a market analyst. Summarize 3 AI trends for small businesses in North America (last 12 months). Output: bullet list with trend • impact • 1 example vendor.</td></tr>
+            <tr><td><strong>Hybrid work email</strong></td><td>“Announce hybrid work.”</td><td>Draft a clear internal email announcing our hybrid model starting Oct 1. Include expected office days, flexibility guidelines, tools we’ll use, and who to contact. 150–200 words, supportive tone.</td></tr>
+            <tr><td><strong>Retention ideas</strong></td><td>“How to keep staff?”</td><td>Suggest 3 innovative ways to improve employee retention using generative AI. For each: idea name, how it works, success metric. Keep each idea ≤ 40 words.</td></tr>
+            <tr><td><strong>AI support rollout</strong></td><td>“Plan AI in support.”</td><td>Outline a high-level plan to implement a generative AI tool in customer support. Phases: discovery → pilot → rollout. Include top risks with mitigations and success KPIs.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
